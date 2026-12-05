@@ -39,7 +39,11 @@ DB_PATH = Path(os.getenv("EPI_DB", DATA_DIR / "analitica.db"))
 CARPETA_DATOS = os.getenv("EPI_CARPETA_DATOS", "")
 
 # Hoja prioritaria y variantes aceptadas del nombre.
-HOJA_PRODUCTO = ["ESTAD. PERSONAS IND. PRODUCTO", "ESTAD PERSONAS IND PRODUCTO"]
+HOJA_PRODUCTO = [
+    "ESTAD. PERSONAS IND. PRODUCTO",
+    "ESTAD PERSONAS IND PRODUCTO",
+    "ESTADISTICA PERSONAS",                    # consolidado BD (sin hoja PI)
+]
 
 
 def _secreto(nombre: str) -> str:

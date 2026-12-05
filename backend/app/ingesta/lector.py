@@ -52,7 +52,10 @@ COLUMNAS = [
     ("NOMBRE DEL PROYECTO", "proyecto"),
     ("CODIGO INDICADOR", "indicador_cod"),
     ("NOMBRE INDICADOR", "indicador"),
+    # Consolidado BD: valor estadístico sustituye indicador; en PI el indicador ya ocupó el campo.
+    ("CODIGO VALOR ESTADISTICO", "indicador_cod"),
     ("CODIGO VALOR ESTADISTICO", "codigo_valor"),
+    ("NOMBRE VALOR ESTADISTICO", "indicador"),
     ("TIPO DOCUMENTO IDENTIDAD", "tipo_doc"),
     ("NUMERO DOCUMENTO IDENTIDAD", "documento"),
     ("SEXO", "sexo"),
@@ -128,7 +131,8 @@ def detectar_hoja(ruta: Path) -> tuple[str, list[str]]:
         if normalizar_encabezado(h).replace(".", "").replace(" ", "") in objetivo:
             return h, hojas
     raise ErrorLectura(
-        "No se encontró la hoja 'ESTAD. PERSONAS IND. PRODUCTO'. Hojas del libro: " + ", ".join(hojas)
+        "No se encontró una hoja de atenciones (PI o ESTADISTICA PERSONAS). Hojas del libro: "
+        + ", ".join(hojas)
     )
 
 

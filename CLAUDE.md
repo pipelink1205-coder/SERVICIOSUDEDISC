@@ -26,7 +26,7 @@ Contexto completo, definiciones y fases: `README.md`.
 
 ## Reglas de datos (no negociables)
 
-- Hoja prioritaria: `ESTAD. PERSONAS IND. PRODUCTO`. Las otras hojas se registran pero aún no se procesan.
+- Hoja prioritaria: `ESTAD. PERSONAS IND. PRODUCTO` (reporte PI mensual) o `ESTADISTICA PERSONAS` (consolidado BD). Las demás hojas se registran pero aún no se procesan. En el consolidado, código/nombre **valor estadístico** se leen como indicador.
 - **Atención** = fila con mes de reporte legible. **Persona** = documento distinto (código sha256 con sal local en `data/`).
 - Nunca guardar ni mostrar nombres, documento, dirección, fecha de nacimiento, orientación, identidad de género u observaciones.
 - Hecho victimizante solo en la pantalla Vulnerabilidad (rol admin) y queda auditado. Exportaciones: solo agregados.
